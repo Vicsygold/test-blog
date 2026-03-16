@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevBlog
+
+A sleek, modern starter blog built with **Next.js App Router** and **Tailwind CSS**.
+
+## Features
+
+- Fast static rendering with the Next.js App Router
+- Clean, minimalist UI with a sky-blue accent palette
+- **Dark mode support** with system preference detection
+- SEO-friendly metadata and a polished 404 page
+- **Tag-based filtering** - Browse articles by topic
+- **Full-text search** - Find articles by title, content, or tags
+- **Responsive mobile navigation** with hamburger menu
+- **Author profiles** with social media links
+- **Reading time estimates** for each article
+- **Social sharing buttons** on article pages
+- **Related articles** recommendations
+- **Reading progress indicator** for better UX
+- **Syntax highlighting** for code blocks
+- **Newsletter signup** form
+- Modular structure for adding new posts and pages easily
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Adding a New Post
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Posts are stored in [lib/data.ts](./lib/data.ts). Add a new entry to the `blogPosts` array:
 
-## Learn More
+```ts
+{
+  id: "4",
+  title: "Your post title",
+  excerpt: "A short summary.",
+  content: "The full content of your post.",
+  date: "2026-03-15",
+  tags: ["Tag1", "Tag2"],
+  author: {
+    name: "Your Name",
+    bio: "Your bio here.",
+    social: {
+      twitter: "https://twitter.com/yourhandle",
+      github: "https://github.com/yourusername",
+      linkedin: "https://linkedin.com/in/yourprofile",
+    },
+  },
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Features Overview
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Navigation
+- **Desktop**: Clean header with logo and navigation links
+- **Mobile**: Hamburger menu that expands to show all navigation options
+- **Search**: Quick access to search functionality from the header
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Content Organization
+- **Tags**: Click any tag on the homepage or article pages to filter by topic
+- **Search**: Full-text search across titles, content, and tags
+- **Reading Time**: Automatic calculation and display of estimated reading time
 
-## Deploy on Vercel
+### Author Information
+- **Profile Section**: Author bio and social links on the About page
+- **Article Attribution**: Author info displayed on each article page
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy to Vercel (recommended) or any platform that supports Next.js.
+
+```bash
+npm run build
+npm run start
+```
+
+---
+
+Built with Next.js 16 and Tailwind CSS 4.

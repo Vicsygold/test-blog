@@ -1,8 +1,87 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-700: #0369a1;
+  --color-sky-800: #075985;
+  --color-sky-900: #0c4a6e;
+
+  --font-family-inter: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Global base styling */
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background-color: #ffffff; /* White background */
-  color: #000000; /* Black text */
+  background-color: var(--color-slate-50);
+  color: var(--color-slate-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-color: var(--color-slate-900);
+  color: var(--color-slate-100);
+}
+
+a {
+  color: var(--color-sky-500);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-sky-600);
+}
+
+::selection {
+  background-color: var(--color-sky-200);
+  color: var(--color-slate-900);
+}
+
+.dark ::selection {
+  background-color: var(--color-slate-900);
+  color: var(--color-sky-200);
+}
+
+/* Utility classes */
+.card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-slate-200);
+  background: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+.dark .card {
+  background: var(--color-slate-800);
+  border-color: var(--color-slate-700);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid rgba(14, 165, 233, 0.75);
+  outline-offset: 3px;
 }
